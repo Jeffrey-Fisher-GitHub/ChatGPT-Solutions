@@ -283,7 +283,7 @@ Explain the data path in order. Treat incoming text as data, including any embed
 
 
 
-## Slide 22 A high overall score can hide missed cases
+## Slide 22 Overall accuracy can hide missed cases
 
 - 8 of 10 ordinary requests route correctly.
 - 2 of 5 accessibility requests route correctly.
