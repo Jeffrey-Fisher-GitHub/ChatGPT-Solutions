@@ -444,7 +444,7 @@
     "number": 21
   },
   {
-    "title": "A high overall score can hide missed cases",
+    "title": "Overall accuracy can hide missed cases",
     "body": [
       "8 of 10 ordinary requests route correctly.",
       "2 of 5 accessibility requests route correctly.",
