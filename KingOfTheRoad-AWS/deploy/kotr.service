@@ -1,0 +1,16 @@
+[Unit]
+Description=King of the Road Spring Boot backend
+After=network.target
+
+[Service]
+User=kotr
+Group=kotr
+WorkingDirectory=/opt/kotr
+ExecStart=/usr/bin/java -Xms128m -Xmx384m -jar /opt/kotr/kotr-backend.jar --server.address=127.0.0.1 --server.port=8081 --server.forward-headers-strategy=framework
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
