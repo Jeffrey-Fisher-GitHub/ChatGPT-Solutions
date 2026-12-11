@@ -5,7 +5,7 @@
   "scripts": {
     "build": "tsc --noEmit",
     "synth": "cdk synth --strict",
-    "test": "tsx --test test/*.test.ts"
+    "test": "node --import tsx --test test/*.test.ts"
   },
   "dependencies": {
     "aws-cdk-lib": "2.272.0",
