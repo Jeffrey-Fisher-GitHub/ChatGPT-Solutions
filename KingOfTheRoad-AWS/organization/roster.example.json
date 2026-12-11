@@ -1,0 +1,16 @@
+{
+  "KOTR-OrgAdmins": [
+    "REPLACE_JEFF_USERNAME"
+  ],
+  "KOTR-CloudAdmins": [
+    "REPLACE_DEVEN_USERNAME"
+  ],
+  "KOTR-Developers": [
+    "REPLACE_VALENTIN_USERNAME",
+    "REPLACE_IHOR_USERNAME",
+    "REPLACE_VICTOR_USERNAME"
+  ],
+  "KOTR-QA": [
+    "REPLACE_VICTOR_USERNAME"
+  ]
+}
