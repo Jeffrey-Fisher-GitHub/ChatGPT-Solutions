@@ -1,0 +1,10 @@
+# AWS organization bootstrap
+Requires Python 3, AWS CLI v2, a temporary administrative session for the management account, and known 12-digit account IDs. Do not use root access keys. The script defaults to plan/read-only. --apply changes AWS. Organization creation can convert a free plan to paid and expire credits. Account creation creates a separate billable workload account; use an unused root email. Enable MFA for root and workforce users. Identity Center organization instance must be enabled via console in its home region (not via create-instance CLI); use built-in identity store and create/invite all five users in console first. Replace usernames in roster.example.json with exact existing usernames; never commit personal credentials or actual roster.
+Commands (replace IDs/profile/email):
+python3 bootstrap_aws.py organization --profile bootstrap --management-id MANAGEMENT_ID
+python3 bootstrap_aws.py organization --profile bootstrap --management-id MANAGEMENT_ID --apply
+python3 bootstrap_aws.py account --profile bootstrap --management-id MANAGEMENT_ID --account-email UNIQUE_EMAIL
+python3 bootstrap_aws.py account --profile bootstrap --management-id MANAGEMENT_ID --account-email UNIQUE_EMAIL --apply
+python3 bootstrap_aws.py access --profile bootstrap --management-id MANAGEMENT_ID --workload-id WORKLOAD_ID --roster roster.json
+Add --apply after reviewing plan. Include --region if Identity Center home region differs from us-east-2.
+Roles: Jeffrey full management administrator; Deven full workload administrator; remaining developers and QA AWS ReadOnlyAccess (deploy through reviewed GitHub workflow or request a separately scoped deployment role). AdministratorAccess is broad and can incur charges; no budget is a hard spending cap. Existing permissions are not revoked. Script refuses several categories of drift but is not a comprehensive IAM audit; inspect all existing assignments and group grants before applying. No user passwords or access keys are created. If a previous run partially failed, inspect AWS before retrying. Verify portal access as each user. Set cost alerts separately. 
